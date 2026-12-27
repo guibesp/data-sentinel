@@ -102,3 +102,7 @@ implemented technology tags, relative package paths, and synthetic-data provenan
 No repository URL is asserted before authorized public publication. No credentials,
 local absolute paths, private logs, or row-level input records belong in the public
 package. Claude must review compatibility and record acceptance before integration.
+
+Following explicit publication authorization, the public repository is
+`https://github.com/guibesp/data-sentinel`; exported snapshots now include that URL.
+This does not change the shared draft contract or its pending consumer acceptance.

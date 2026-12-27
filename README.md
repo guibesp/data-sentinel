@@ -1,5 +1,7 @@
 # Data Sentinel
 
+[Public repository](https://github.com/guibesp/data-sentinel) · [MIT license](LICENSE)
+
 A local batch reliability tool: ingest a CSV source and JSON destination, reconcile
 orders, assess quality contracts, and retain immutable execution and incident history
 in DuckDB. All demo data is generated from a seed; no external account is required.
@@ -107,8 +109,9 @@ python -m ruff format --check .
 ```
 
 The GitHub Actions workflow runs lint, formatting, tests and the demonstration, then
-archives validation outputs. It is configured locally and has not run on GitHub.
-Automatic deployment is deliberately absent; publication needs separate authorization.
+archives validation outputs. Remote run status is available in the repository's Actions tab.
+Repository publication and incremental pushes are authorized; application deployment
+is a separate activity. See the [publication decision and push procedure](docs/publication.md).
 
 ## Optional container
 
@@ -131,7 +134,7 @@ data-sentinel export --database workspace/my-demo/sentinel.duckdb --run-id RUN_I
 ```
 
 The UTF-8 package follows the fields proposed in the shared editorial contract 0.1.
-It omits repository URLs until publication, raw records, local paths and credentials.
+It includes the public repository URL and omits raw records, local paths and credentials.
 Metrics are derived from persisted results. Validation occurs in a staging directory
 before publishing a new local package; existing packages are never overwritten.
 The shared contract is still a draft: consumer review and acceptance are pending.

@@ -80,7 +80,9 @@ cross-process stress test, production dataset or external integration was execut
 
 No commit, push or publication was performed in another repository. Git commits in
 this independent repository use the user's configured personal identity; there are
-no AI authorship trailers. Remote publication remains unauthorized.
+no AI authorship trailers. This describes the initial local validation milestone.
+The owner subsequently authorized a public repository and incremental pushes;
+see [publication decision](publication.md) and PROGRESS.md for the follow-up evidence.
 
 ## Technical references
 

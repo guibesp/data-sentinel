@@ -95,6 +95,7 @@ def export_run(database: Path, run_id: str, output: Path) -> dict:
     snapshot = {
         "schema_version": "0.1",
         "id": "data-sentinel",
+        "repository_url": "https://github.com/guibesp/data-sentinel",
         "title": "Data Sentinel",
         "summary": "Local batch reconciliation and data quality evidence from synthetic orders.",
         "status": "completed",

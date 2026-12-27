@@ -140,7 +140,7 @@ def test_export_uses_measured_results_and_preserves_existing_package(tmp_path):
     assert metrics["source_rows"] == 100
     assert metrics["target_rows"] == 99
     assert metrics["failed_checks"] == 2
-    assert "repository_url" not in snapshot
+    assert snapshot["repository_url"] == "https://github.com/guibesp/data-sentinel"
     evidence = json.loads((output / "evidence.json").read_text())
     assert evidence["run_id"] == result["run_id"]
     assert evidence["checks"] == result["checks"]

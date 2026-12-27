@@ -1,5 +1,21 @@
 # Progress
 
+## Public repository authorization — 2026-12-27
+
+- Owner now authorizes public portfolio repositories under guibesp and incremental
+  fast-forward pushes. This supersedes the initial local-only restriction below.
+- Created https://github.com/guibesp/data-sentinel as public from the start, retaining
+  the existing four real commits. Configured description and eight relevant topics.
+- Confirmed codex-dotfiles is private; no changes were made to it or to Claude's project.
+- Retained MIT for original software and CC0-1.0 for synthetic data; rationale and
+  per-push review procedure recorded in docs/publication.md.
+- Added reusable reachable-history/tracked-content and personal-identity checks.
+  Initial audit: four commits and 41 historical blobs, no findings; seven scanner
+  behavior tests passed. These patterns complement manual content review.
+- First push pending final audit and validation of this publication follow-up.
+
+## Initial implementation history
+
 - Authorized scope: implement Data Sentinel locally, create incremental commits with the
   configured personal Git identity; no remote publication. Previous planning-only rules
   are superseded for this project by the explicit development request.

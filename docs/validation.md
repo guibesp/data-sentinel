@@ -74,9 +74,12 @@ synthetic execution evidence, with no inference about production reliability.
 
 Docker Compose syntax was validated, but Docker build and execution were not run:
 the local Docker daemon was unavailable. No existing containers were stopped.
-The GitHub Actions workflow is configured but has not executed remotely. Linux and
-Python 3.12 are CI targets rather than locally verified environments. No load test,
-cross-process stress test, production dataset or external integration was executed.
+The initial validation milestone preceded remote publication. After authorization,
+[GitHub Actions run 52143395909](https://github.com/guibesp/data-sentinel/actions/runs/52143395909)
+passed on Linux with Python 3.12 and 3.14 at commit `3d973e4`. Both jobs executed lint,
+format checks, the full test suite, the thirteen-scenario demo and artifact upload.
+The publication changes also passed 21 focused tests locally. No load test,
+cross-process stress test, production dataset or remote data-source integration was executed.
 
 No commit, push or publication was performed in another repository. Git commits in
 this independent repository use the user's configured personal identity; there are

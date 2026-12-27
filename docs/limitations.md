@@ -35,7 +35,7 @@
   transaction. Producers must finish all inputs before invoking the evaluator.
 - Structured command errors include safe diagnostic categories and exception classes.
   They intentionally omit raw exception messages, source values and local paths.
-- Docker and CI configurations require their own execution evidence. A committed
-  workflow is not proof that a remote GitHub Actions run has passed.
+- Docker execution remains unverified. The CI workflow has now passed remotely on
+  Linux with Python 3.12 and 3.14; the exact run is linked in docs/validation.md.
 - The public integration schema remains shared draft `0.1`. Static export is ready
   for consumer review, not approved publication or completed website integration.

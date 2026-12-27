@@ -12,7 +12,15 @@
 - Added reusable reachable-history/tracked-content and personal-identity checks.
   Initial audit: four commits and 41 historical blobs, no findings; seven scanner
   behavior tests passed. These patterns complement manual content review.
-- First push pending final audit and validation of this publication follow-up.
+- First push completed as a normal fast-forward of the five reviewed commits. Final
+  pre-push audit: five commits / 51 historical blobs, no findings; personal authors
+  and committers verified. No existing commit hash or timestamp was changed.
+- GitHub confirms PUBLIC visibility, main default branch, MIT license and eight topics.
+- Publication follow-up: 21 focused tests passed; lint/format passed for 15 Python files.
+- Remote CI succeeded for Python 3.12 and 3.14 on Linux, including the full test suite,
+  demo and uploaded artifacts: https://github.com/guibesp/data-sentinel/actions/runs/52143395909
+- Repository URL added to exports using the original persisted measurement time;
+  no synthetic processing metric or historical run was rewritten.
 
 ## Initial implementation history
 

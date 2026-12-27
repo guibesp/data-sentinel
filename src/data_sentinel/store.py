@@ -51,6 +51,7 @@ def writer_lock(database: Path):
 
 def connect(database: Path) -> duckdb.DuckDBPyConnection:
     con = duckdb.connect(str(database), config={"threads": 2, "memory_limit": "512MB"})
+    con.execute("SET TimeZone = 'UTC'")
     con.execute(DDL)
     return con
 

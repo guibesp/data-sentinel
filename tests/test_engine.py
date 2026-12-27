@@ -188,3 +188,31 @@ def test_generator_is_seeded_and_preserves_existing_evidence(tmp_path):
 def test_reference_requires_timezone():
     with pytest.raises(ValueError):
         parse_time("2026-12-27T12:00:00")
+
+
+@pytest.mark.parametrize("filename", ["source.csv", "customers.json"])
+def test_invalid_trusted_reference_keys_are_ingestion_errors(tmp_path, filename):
+    directory, database = prepare(tmp_path)
+    path = directory / filename
+    if filename == "source.csv":
+        lines = path.read_text().splitlines()
+        lines.append(lines[1])
+        path.write_text("\n".join(lines) + "\n")
+    else:
+        path.write_text('[{"customer_id":"0"},{"customer_id":"0"}]')
+    with pytest.raises(ValueError):
+        run_batch(directory, database, AS_OF)
+    with duckdb.connect(str(database)) as con:
+        assert con.execute("SELECT count(*) FROM runs").fetchone()[0] == 0
+        assert con.execute("SELECT count(*) FROM attempts").fetchone()[0] == 1
+
+
+def test_explicit_utc_session_and_persisted_engine_version(tmp_path):
+    from data_sentinel import __version__
+    from data_sentinel.store import connect
+
+    directory, database = prepare(tmp_path)
+    with connect(database) as con:
+        assert con.execute("SELECT current_setting('TimeZone')").fetchone()[0] == "UTC"
+    result = run_batch(directory, database, AS_OF)
+    assert result["engine_version"] == __version__

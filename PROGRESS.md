@@ -19,3 +19,8 @@
 - Independent review led to stricter editorial validation and persisted engine version.
 - Docker Compose configuration validated; Docker daemon unavailable, so container
   build/run remains untested. No other project's services were changed.
+- CLI, static atomic export, optional isolated Compose and GitHub Actions are implemented.
+- Integrated suite: 67 passed. Added trusted-key rejection and explicit UTC/provenance
+  tests: 3 passed. Full consolidated rerun in progress. Dependency check passed.
+- UTC configuration was moved to a post-connect SQL SET after a targeted test exposed
+  that setting extension-backed TimeZone in connect(config=...) fails in DuckDB 1.4.4.

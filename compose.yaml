@@ -1,0 +1,10 @@
+name: guibesp-data-sentinel
+services:
+  sentinel:
+    build: .
+    network_mode: none
+    cpus: 1.0
+    mem_limit: 1g
+    volumes:
+      - ./workspace/docker:/workspace
+    command: ["demo", "--workspace", "/workspace/demo"]

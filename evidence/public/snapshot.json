@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1",
+  "id": "data-sentinel",
+  "title": "Data Sentinel",
+  "summary": "Local batch reconciliation and data quality evidence from synthetic orders.",
+  "status": "completed",
+  "updated_at": "2026-12-27T17:05:34.815473+00:00",
+  "tags": [
+    "Python",
+    "SQL",
+    "DuckDB"
+  ],
+  "source": {
+    "name": "Original seeded synthetic order data",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "license": "CC0-1.0"
+  },
+  "case_study": "case-study.md",
+  "metrics": [
+    {
+      "name": "source_rows",
+      "value": 100,
+      "unit": "rows",
+      "measured_at": "2026-12-27T17:05:34.815473+00:00",
+      "method": "SQL count(*) on captured CSV source"
+    },
+    {
+      "name": "target_rows",
+      "value": 100,
+      "unit": "rows",
+      "measured_at": "2026-12-27T17:05:34.815473+00:00",
+      "method": "SQL count(*) on captured JSON target"
+    },
+    {
+      "name": "failed_checks",
+      "value": 7,
+      "unit": "checks",
+      "measured_at": "2026-12-27T17:05:34.815473+00:00",
+      "method": "Count persisted failed check results"
+    },
+    {
+      "name": "skipped_checks",
+      "value": 0,
+      "unit": "checks",
+      "measured_at": "2026-12-27T17:05:34.815473+00:00",
+      "method": "Count persisted skipped check results"
+    },
+    {
+      "name": "quality_score",
+      "value": 36.36363636363637,
+      "unit": "percent",
+      "measured_at": "2026-12-27T17:05:34.815473+00:00",
+      "method": "100 * passed / (passed + failed); unweighted; skipped excluded"
+    }
+  ]
+}

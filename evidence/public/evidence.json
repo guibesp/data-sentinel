@@ -1,0 +1,137 @@
+{
+  "run_id": "66226e44f54b75c1027f4aa696f29514a3abc3ba92a908b5538bebce7ca7fe2b",
+  "as_of": "2026-12-27T12:00:00+00:00",
+  "status": "failed",
+  "engine_version": "0.1.0",
+  "input_hashes": {
+    "customers.json": "60dcc2089b84364aed18032831e78cf659d7a1e6a90f5d6e365fab497d6735d6",
+    "source.csv": "37280a0285cecee6c7ffeb2d938a054927b8aa4f21262c9386e597ca2da1760c",
+    "target.json": "8e5dd5d3bc77f524de797a5ed80ced50de216e51d85080fe5a51b9ece8af2c66"
+  },
+  "checks": [
+    {
+      "name": "duplicate_keys",
+      "severity": "error",
+      "status": "failed",
+      "observed": 1,
+      "threshold": 0,
+      "details": {
+        "unit": "excess_rows"
+      }
+    },
+    {
+      "name": "freshness",
+      "severity": "error",
+      "status": "failed",
+      "observed": 48.0,
+      "threshold": 24,
+      "details": {
+        "latest_event_at": "2026-12-25 12:00:00+00",
+        "future_rows": 0,
+        "reference_at": "2026-12-27T12:00:00+00:00"
+      }
+    },
+    {
+      "name": "missing_records",
+      "severity": "error",
+      "status": "failed",
+      "observed": 1,
+      "threshold": 0,
+      "details": {
+        "unit": "distinct_keys"
+      }
+    },
+    {
+      "name": "null_required",
+      "severity": "error",
+      "status": "failed",
+      "observed": 1,
+      "threshold": 0,
+      "details": {
+        "unit": "null_or_blank_cells",
+        "columns": {
+          "order_id": 0,
+          "customer_id": 0,
+          "amount": 1,
+          "updated_at": 0
+        }
+      }
+    },
+    {
+      "name": "referential_integrity",
+      "severity": "error",
+      "status": "failed",
+      "observed": 1,
+      "threshold": 0,
+      "details": {
+        "unit": "orphan_rows"
+      }
+    },
+    {
+      "name": "schema_drift",
+      "severity": "error",
+      "status": "failed",
+      "observed": 1,
+      "threshold": 0,
+      "details": {
+        "missing": [],
+        "unexpected": [
+          "debug_column"
+        ],
+        "type_changes": {}
+      }
+    },
+    {
+      "name": "timestamp_validity",
+      "severity": "error",
+      "status": "passed",
+      "observed": 0,
+      "threshold": 0,
+      "details": {}
+    },
+    {
+      "name": "unexpected_records",
+      "severity": "error",
+      "status": "passed",
+      "observed": 0,
+      "threshold": 0,
+      "details": {
+        "unit": "distinct_keys"
+      }
+    },
+    {
+      "name": "value_mismatch",
+      "severity": "error",
+      "status": "failed",
+      "observed": 98,
+      "threshold": 0,
+      "details": {
+        "unit": "unique_matched_keys",
+        "comparison": "exact_raw_values"
+      }
+    },
+    {
+      "name": "volume_anomaly",
+      "severity": "error",
+      "status": "passed",
+      "observed": 0.0,
+      "threshold": 0.2,
+      "details": {
+        "baseline_count": 100,
+        "target_count": 100,
+        "method": "absolute_relative_change; zero baseline uses 0 or 1"
+      }
+    },
+    {
+      "name": "volume_difference",
+      "severity": "error",
+      "status": "passed",
+      "observed": 0,
+      "threshold": 0,
+      "details": {
+        "source_count": 100,
+        "target_count": 100
+      }
+    }
+  ]
+}

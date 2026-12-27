@@ -24,3 +24,12 @@
   tests: 3 passed. Full consolidated rerun in progress. Dependency check passed.
 - UTC configuration was moved to a post-connect SQL SET after a targeted test exposed
   that setting extension-backed TimeZone in connect(config=...) fails in DuckDB 1.4.4.
+- Final validation: **70 tests passed in 110.77 seconds**; Ruff lint and format passed
+  for all 13 Python files; pip check passed; Compose config passed. Final full demo
+  completed all 13 scenarios and generated the committed aggregate evidence package.
+- Manual CLI replay of the final healthy batch returned run_reused with the same ID.
+- Implementation, English documentation and local evidence are ready for review.
+  Shared editorial contract acceptance, Docker execution and remote CI remain pending;
+  publication and push remain unauthorized. No remote is configured.
+- Incremental commits: foundation, quality engine, then CLI/demo/export/CI; final
+  documentation/evidence commit follows verification. All use personal identity only.

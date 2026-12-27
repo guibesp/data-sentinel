@@ -8,4 +8,14 @@
 - Architecture: Python + SQL + DuckDB, CSV source / JSON destination, transactional
   audit history, deterministic scenarios, static editorial export. No runtime services.
 - Shared contract 0.1 remains a draft; producer proposal requires consumer acceptance.
-- Implementation and validation in progress.
+- Core implemented: 11 SQL checks, input adapters, configured severities/thresholds,
+  bounded DuckDB, writer lock, immutable replay, atomic history/incidents, attempt errors.
+- First real demonstration executed all 13 scenarios: healthy passed, 12 corrupted
+  scenarios failed as intended. Mixed case reconciles equal counts but detects missing
+  and duplicate keys, nulls, orphans, drift, stale events and value differences.
+- Verified milestone: 24 focused tests passed (22 rule cases, replay and rollback/recovery);
+  Ruff lint passed. Full first suite: 52 passed / 1 test expectation corrected from
+  12 to the actual 11 checks. Full final suite pending after review fixes.
+- Independent review led to stricter editorial validation and persisted engine version.
+- Docker Compose configuration validated; Docker daemon unavailable, so container
+  build/run remains untested. No other project's services were changed.

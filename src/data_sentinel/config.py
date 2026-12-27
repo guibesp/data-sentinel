@@ -6,13 +6,23 @@ from pathlib import Path
 
 COLUMNS = ["order_id", "customer_id", "amount", "updated_at"]
 CHECKS = {
-    "volume_difference", "missing_records", "unexpected_records", "duplicate_keys",
-    "null_required", "referential_integrity", "schema_drift", "freshness",
-    "timestamp_validity", "volume_anomaly", "value_mismatch",
+    "volume_difference",
+    "missing_records",
+    "unexpected_records",
+    "duplicate_keys",
+    "null_required",
+    "referential_integrity",
+    "schema_drift",
+    "freshness",
+    "timestamp_validity",
+    "volume_anomaly",
+    "value_mismatch",
 }
 DEFAULT = {
-    "freshness_hours": 24, "volume_tolerance": 0.2,
-    "required_columns": COLUMNS, "expected_schema": dict.fromkeys(COLUMNS, "VARCHAR"),
+    "freshness_hours": 24,
+    "volume_tolerance": 0.2,
+    "required_columns": COLUMNS,
+    "expected_schema": dict.fromkeys(COLUMNS, "VARCHAR"),
     "severities": {},
 }
 
@@ -35,6 +45,8 @@ def load_config(path: Path | None = None) -> dict:
     required = config["required_columns"]
     if not isinstance(required, list) or not required or any(c not in COLUMNS for c in required):
         raise ValueError("required_columns must contain known order columns")
+    if len(set(required)) != len(required):
+        raise ValueError("required_columns must be unique")
     if config["expected_schema"] != DEFAULT["expected_schema"]:
         raise ValueError("Version 1 supports the four-column VARCHAR order contract only")
     severities = config["severities"]

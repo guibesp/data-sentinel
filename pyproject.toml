@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-sentinel"
+version = "0.1.0"
+description = "Local data quality, reconciliation and incident history for synthetic order batches"
+requires-python = ">=3.12"
+dependencies = ["duckdb==1.4.4"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.2", "ruff==0.15.0"]
+
+[project.scripts]
+data-sentinel = "data_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

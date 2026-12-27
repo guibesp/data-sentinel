@@ -1,0 +1,10 @@
+{
+  "freshness_hours": 24,
+  "volume_tolerance": 0.2,
+  "required_columns": ["order_id", "customer_id", "amount", "updated_at"],
+  "expected_schema": {
+    "order_id": "VARCHAR", "customer_id": "VARCHAR",
+    "amount": "VARCHAR", "updated_at": "VARCHAR"
+  },
+  "severities": {"freshness": "critical", "missing_records": "critical"}
+}
